@@ -10,16 +10,16 @@ I build and operate production backends end to end: schema, API, deployment, mon
 ### Production systems
 
 **[Hakiki](https://hakiki.aimsoftwares.com)** — Consent-first identity and business verification (KYC/KYB) for Tanzania: verification lifecycle, risk scoring, review cases, webhooks and an append-only audit trail.
-`Rust` · `Axum` · `SQLx` · `PostgreSQL` · `Docker`
+`Rust · Axum · SQLx · PostgreSQL · Docker`
 
 **[CRAV](https://crav.aimsoftwares.com)** — Services marketplace: provider categories and ratings, bookings, and end-to-end encrypted messaging between clients and providers.
-`Bun` · `Elysia` · `PostgreSQL` · `Stripe` · `Nginx`
+`Bun · Elysia · PostgreSQL · Stripe · Nginx`
 
 **[Leave Management ERP](https://erp.aimsoftwares.com)** — Multi-tenant HR platform: organisations, roles and permission groups, leave requests, and document approval workflows with an approval audit log.
-`Rust` · `Actix Web` · `PostgreSQL`
+`Rust · Actix Web · PostgreSQL`
 
 **[Overseer](https://overseer.aimsoftwares.com)** — Local AI operator: visual workflow orchestration, multi-agent system design, embedded Python for tool binding and an agentic browser runtime.
-`Rust` · `TypeScript`
+`Rust · TypeScript`
 
 ### Open source
 
