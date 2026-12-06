@@ -1,6 +1,6 @@
-# Albinus Lucas
+# Revaycolizer
 
-**Backend & Platform Engineer** — Rust · gRPC · PostgreSQL · Kubernetes
+**Backend & Platform Engineer** — Rust · gRPC · PostgreSQL · Kubernetes  
 Dar es Salaam, Tanzania (UTC+3) — full overlap with European hours, mornings with the US.
 
 I build and operate production backends end to end: schema, API, deployment, monitoring, backup and recovery.
