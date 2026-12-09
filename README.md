@@ -1,60 +1,104 @@
 <p align="center">
-  <img src="assets/hero.svg" alt="Revaycolizer: backend and platform engineer. Rust, Postgres, gRPC, Kubernetes. UTC+3." width="100%">
+  <img src="assets/hero.svg" alt="Revaycolizer: backend and platform engineer. Rust, Postgres, gRPC, Kubernetes. UTC+3, overlapping Europe all day and the US in the morning." width="100%">
 </p>
 
-I build and run production backends end to end: schema, API, deployment, monitoring, backup and recovery. Four of them are live right now, and I send fixes upstream to the databases and compilers I use.
+I build and run backends end to end: schema, API, deployment, monitoring, backup and recovery. I also send fixes upstream to the databases and compilers I rely on.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+  <img alt="7 merged pull requests, 3 upstream projects, 4 live products" src="assets/stats-light.svg" width="100%">
+</picture>
 
 <p>
-  <a href="#live-in-production">Production</a> ·
-  <a href="#merged-upstream">Open source</a> ·
-  <a href="#systems-work">Systems work</a> ·
+  <a href="#live-products">Live products</a> ·
+  <a href="#selected-work">Selected work</a> ·
   <a href="#say-hello">Contact</a>
 </p>
 
-## Live in production
+## Live products
 
-| | What it does | Built with |
-|---|---|---|
-| **[Hakiki](https://hakiki.aimsoftwares.com)** | Consent-first identity and business verification (KYC/KYB) for Tanzania. Verification lifecycle, risk scoring, review cases, webhooks, append-only audit trail. | `Rust` `Axum` `SQLx` `PostgreSQL` |
-| **[CRAV](https://crav.aimsoftwares.com)** | Services marketplace. Provider categories and ratings, bookings, end-to-end encrypted messages between clients and providers. | `Bun` `Elysia` `PostgreSQL` `Stripe` |
-| **[Leave Management ERP](https://erp.aimsoftwares.com)** | Multi-tenant HR platform. Organisations, roles and permission groups, leave requests, approval workflows with an audit log. | `Rust` `Actix Web` `PostgreSQL` |
-| **[Overseer](https://overseer.aimsoftwares.com)** | Local AI operator. Visual workflow orchestration, multi-agent design, embedded Python for tool binding, an agentic browser runtime. | `Rust` `TypeScript` |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/product-hakiki-dark.svg">
+  <img alt="Hakiki: Consent-first identity and business verification (KYC/KYB) for Tanzania: a verification lifecycle, risk scoring, review cases, webhooks and an append-only audit trail" src="assets/product-hakiki-light.svg" width="100%">
+</picture>
 
-## Merged upstream
+Consent-first identity and business verification (KYC/KYB) for Tanzania: a verification lifecycle, risk scoring, review cases, webhooks and an append-only audit trail. It is a sandbox today: telco identity works and the other sources are mocked. [hakiki.aimsoftwares.com](https://hakiki.aimsoftwares.com)
 
-Seven pull requests merged into projects I did not start.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/product-crav-dark.svg">
+  <img alt="CRAV: A services marketplace with an Expo mobile app: provider categories and ratings, bookings, quotes, and end-to-end encrypted messages between clients and providers" src="assets/product-crav-light.svg" width="100%">
+</picture>
 
-| Project | What I fixed | PRs |
-|---|---|---|
-| **[supabase/etl](https://github.com/supabase/etl)**<br>Postgres logical replication | Limited the parent primary-key fallback to declarative partitions, and pinned the keyless partitioned-root decode failure in a regression test. | [#1117](https://github.com/supabase/etl/pull/1117) · [#1119](https://github.com/supabase/etl/pull/1119) |
-| **[richiemcilroy/Tov](https://github.com/richiemcilroy/Tov)**<br>TypeScript-shaped language, native binaries | Four fixes to the npm and Bun compatibility layer, including error propagation across the JS to native boundary. | [#66](https://github.com/richiemcilroy/Tov/pull/66) · [#78](https://github.com/richiemcilroy/Tov/pull/78) · [#82](https://github.com/richiemcilroy/Tov/pull/82) · [#83](https://github.com/richiemcilroy/Tov/pull/83) |
-| **[bendlang/bend](https://github.com/bendlang/bend)**<br>Massively parallel language | The JS IO channel now drains from a ring buffer instead of buffering without bound. | [#1851](https://github.com/bendlang/bend/pull/1851) |
+A services marketplace with an Expo mobile app: provider categories and ratings, bookings, quotes, and end-to-end encrypted messages between clients and providers. [crav.aimsoftwares.com](https://crav.aimsoftwares.com)
 
-## Systems work
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/product-erp-dark.svg">
+  <img alt="Leave Management ERP: A multi-tenant HR platform: organisations, roles and permission groups, leave requests and approval workflows with an audit log" src="assets/product-erp-light.svg" width="100%">
+</picture>
 
-**ForgeGuard**: a high-availability controller for CI/CD failover between GitHub Actions and Gitea Actions. It answers one question and enforces the answer: *which CI provider may deploy to production right now?* Feature complete, with 248 tests that need no cluster. It has not run against a real outage yet, and its README says so.
+A multi-tenant HR platform: organisations, roles and permission groups, leave requests and approval workflows with an audit log. [erp.aimsoftwares.com](https://erp.aimsoftwares.com)
 
-```mermaid
-flowchart TB
-    subgraph CI["Two CI systems"]
-        direction LR
-        GH[GitHub Actions]
-        GT[Gitea Actions]
-    end
-    subgraph DECIDE["Decided outside both"]
-        direction LR
-        C{{Controller}} --- L[(Kubernetes Lease)]
-    end
-    DECIDE -. probes and fences .-> CI
-    CI --> G[Deployment gate]
-    G -->|only the lease holder may deploy| D[Production]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/product-overseer-dark.svg">
+  <img alt="Overseer: A local AI operator: visual workflow orchestration, multi-agent design, embedded Python for tool binding and an agentic browser runtime" src="assets/product-overseer-light.svg" width="100%">
+</picture>
 
-**Infrastructure**: S3-compatible PostgreSQL backups with dynamic scheduling, recovery workflows and Slack alerts. CI/CD, monitoring and Linux hardening on self-managed servers.
+A local AI operator: visual workflow orchestration, multi-agent design, embedded Python for tool binding and an agentic browser runtime. [overseer.aimsoftwares.com](https://overseer.aimsoftwares.com)
 
-## Stack
 
-`Rust` `Axum` `Actix` `tonic / gRPC` `PostgreSQL` `SQLx` `Kubernetes` `Docker` `Nginx` `TypeScript` `Bun` `Linux`
+## Selected work
+
+### CRAV: an Expo app on an Elysia backend
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/crav-arch-dark.svg">
+  <img alt="CRAV architecture: an Expo app talks to an Elysia API on Bun over HTTPS and a WebSocket. The API uses PgBouncer in front of PostgreSQL, and Stripe for payments." src="assets/crav-arch-light.svg" width="100%">
+</picture>
+
+A load test I ran against the authenticated API:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/crav-load-dark.svg">
+  <img alt="Load test results: 300,000 requests, 0 failed, 1,000 per second for 5 minutes, p95 153 milliseconds" src="assets/crav-load-light.svg" width="100%">
+</picture>
+
+### Draining a JS channel in linear time: bendlang/bend
+
+The channel buffer drained with `Array.shift()`, which moves every remaining value on V8, so emptying it was quadratic. I replaced it with a ring buffer, kept FIFO order across wrap, close and drain, and added a test with a 100,000-slot buffer. [#1851](https://github.com/bendlang/bend/pull/1851)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/bend-dark.svg">
+  <img alt="Bar chart: draining 200,000 buffered values took 3.66 seconds with Array.shift and 0.15 seconds with a ring buffer" src="assets/bend-light.svg" width="100%">
+</picture>
+
+### A silently dropped error: richiemcilroy/Tov
+
+Tov compiles a TypeScript-shaped language to native binaries and runs npm packages through a Bun-compatible layer. I fixed this bug ([#83](https://github.com/richiemcilroy/Tov/pull/83)) and the same class of bug at the JS to native boundary: a throwing property read used to trap the whole process, and now a failing request gets the framework's 500 while the server keeps serving ([#66](https://github.com/richiemcilroy/Tov/pull/66), [#82](https://github.com/richiemcilroy/Tov/pull/82)). I also made `Bun.serve` send Bun's own `content-type` for Responses built in JavaScript ([#78](https://github.com/richiemcilroy/Tov/pull/78)).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tov-dark.svg">
+  <img alt="Code example and result: calling a function through a value used to print 0 and drop its error; after the fix the error is thrown and caught." src="assets/tov-light.svg" width="100%">
+</picture>
+
+### One bad row stops the pipeline: supabase/etl
+
+I pinned this failure in a regression test so it cannot return unnoticed ([#1119](https://github.com/supabase/etl/pull/1119)), and narrowed a primary-key fallback that misclassified legacy inheritance children ([#1117](https://github.com/supabase/etl/pull/1117)).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/etl-failure-dark.svg">
+  <img alt="Flow: an update on a leaf table with full replica identity reaches ETL through the root publication, which has no key, so ETL raises a ConversionError and the pipeline halts." src="assets/etl-failure-light.svg" width="100%">
+</picture>
+
+### Who may deploy right now: ForgeGuard
+
+A controller for CI/CD failover between GitHub Actions and Gitea Actions. It answers one question and enforces the answer: which CI provider may deploy to production. Feature complete, with 248 tests that need no cluster. It has not run against a real outage yet, and its README says so.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/forgeguard-dark.svg">
+  <img alt="ForgeGuard: GitHub Actions and Gitea Actions ask a deployment gate, which allows only the Kubernetes Lease holder to deploy to production. A controller outside both CI systems probes them and holds the lease." src="assets/forgeguard-light.svg" width="100%">
+</picture>
+
+Also: S3-compatible PostgreSQL backups with dynamic scheduling, recovery workflows and Slack alerts; CI/CD, monitoring and Linux hardening on self-managed servers.
 
 ## Say hello
 
