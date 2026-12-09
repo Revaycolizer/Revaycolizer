@@ -1,10 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="276" viewBox="0 0 960 276" role="img" aria-label="Revaycolizer: backend and platform engineer. Rust, Postgres, gRPC, Kubernetes. UTC+3, overlapping Europe all day and the US in the morning.">
 <style>
-@keyframes type{from{width:0}}
-@keyframes show{from{opacity:0}}
-@keyframes blink{0%,50%{opacity:1}50.01%,100%{opacity:0}}
-.cur{animation:show .01s 6.94s both,blink 1s step-end 6.94s infinite}
-.late{animation:show .01s 6.94s both}
+.t1{animation:type1 0.56s steps(8) 0.40s backwards}@keyframes type1{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.t2{animation:type2 0.76s steps(27) 1.21s backwards}@keyframes type2{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.t3{animation:type3 0.49s steps(7) 2.47s backwards}@keyframes type3{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.t4{animation:type4 0.98s steps(35) 3.21s backwards}@keyframes type4{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.t5{animation:type5 0.28s steps(4) 4.69s backwards}@keyframes type5{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.t6{animation:type6 1.12s steps(40) 5.22s backwards}@keyframes type6{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%,49%{opacity:0}50%,100%{opacity:1}}
+.late{animation:show .01s 6.84s backwards}
+.cur{animation:blink 1s step-end 6.84s infinite backwards}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient>
@@ -14,12 +19,12 @@
 <circle cx="30" cy="30" r="6" fill="#ff5f56"/><circle cx="52" cy="30" r="6" fill="#ffbd2e"/><circle cx="74" cy="30" r="6" fill="#27c93f"/>
 <text x="936" y="35" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#8b949e">revaycolizer ~ zsh</text>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16">
-<clipPath id="p0"><rect x="64" y="58" height="28" width="76.8" style="animation:type 0.56s steps(8) 0.50s both;--w:76.8px"/></clipPath><text x="64" y="78" clip-path="url(#p0)" fill="#7ee787" font-weight="700">$ whoami</text>
-<clipPath id="o0"><rect x="64" y="82" height="28" width="259.2" style="animation:type 0.76s steps(27) 1.31s both;--w:259.2px"/></clipPath><text x="64" y="102" clip-path="url(#o0)" fill="#e6edf3" font-weight="400">backend &amp; platform engineer</text>
-<clipPath id="p1"><rect x="64" y="110" height="28" width="67.2" style="animation:type 0.49s steps(7) 2.57s both;--w:67.2px"/></clipPath><text x="64" y="130" clip-path="url(#p1)" fill="#7ee787" font-weight="700">$ stack</text>
-<clipPath id="o1"><rect x="64" y="134" height="28" width="336.0" style="animation:type 0.98s steps(35) 3.31s both;--w:336.0px"/></clipPath><text x="64" y="154" clip-path="url(#o1)" fill="#e6edf3" font-weight="400">rust · postgres · grpc · kubernetes</text>
-<clipPath id="p2"><rect x="64" y="162" height="28" width="38.4" style="animation:type 0.28s steps(4) 4.79s both;--w:38.4px"/></clipPath><text x="64" y="182" clip-path="url(#p2)" fill="#7ee787" font-weight="700">$ tz</text>
-<clipPath id="o2"><rect x="64" y="186" height="28" width="384.0" style="animation:type 1.12s steps(40) 5.32s both;--w:384.0px"/></clipPath><text x="64" y="206" clip-path="url(#o2)" fill="#e6edf3" font-weight="400">UTC+3 · overlaps EU all day, US mornings</text>
+<text class="t1" x="64" y="78" fill="#7ee787" font-weight="700">$ whoami</text>
+<text class="t2" x="64" y="102" fill="#e6edf3" font-weight="400">backend &amp; platform engineer</text>
+<text class="t3" x="64" y="130" fill="#7ee787" font-weight="700">$ stack</text>
+<text class="t4" x="64" y="154" fill="#e6edf3" font-weight="400">rust · postgres · grpc · kubernetes</text>
+<text class="t5" x="64" y="182" fill="#7ee787" font-weight="700">$ tz</text>
+<text class="t6" x="64" y="206" fill="#e6edf3" font-weight="400">UTC+3 · overlaps EU all day, US mornings</text>
 <text class="late" x="64" y="246" fill="#7ee787" font-weight="700">$</text>
 <rect class="cur" x="84" y="232" width="9" height="17" fill="#e6edf3"/>
 </g></svg>
