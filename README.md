@@ -5,13 +5,13 @@
 I build and run production backends end to end: schema, API, deployment, monitoring, backup and recovery. Four of them are live right now, and I send fixes upstream to the databases and compilers I use.
 
 <p>
-  <a href="#-live-in-production">Production</a> ·
-  <a href="#-merged-upstream">Open source</a> ·
-  <a href="#%EF%B8%8F-systems-work">Systems work</a> ·
-  <a href="#-say-hello">Contact</a>
+  <a href="#live-in-production">Production</a> ·
+  <a href="#merged-upstream">Open source</a> ·
+  <a href="#systems-work">Systems work</a> ·
+  <a href="#say-hello">Contact</a>
 </p>
 
-## 🟢 Live in production
+## Live in production
 
 | | What it does | Built with |
 |---|---|---|
@@ -20,7 +20,7 @@ I build and run production backends end to end: schema, API, deployment, monitor
 | **[Leave Management ERP](https://erp.aimsoftwares.com)** | Multi-tenant HR platform. Organisations, roles and permission groups, leave requests, approval workflows with an audit log. | `Rust` `Actix Web` `PostgreSQL` |
 | **[Overseer](https://overseer.aimsoftwares.com)** | Local AI operator. Visual workflow orchestration, multi-agent design, embedded Python for tool binding, an agentic browser runtime. | `Rust` `TypeScript` |
 
-## 🔧 Merged upstream
+## Merged upstream
 
 Seven pull requests merged into projects I did not start.
 
@@ -30,7 +30,7 @@ Seven pull requests merged into projects I did not start.
 | **[richiemcilroy/Tov](https://github.com/richiemcilroy/Tov)**<br>TypeScript-shaped language, native binaries | Four fixes to the npm and Bun compatibility layer, including error propagation across the JS to native boundary. | [#66](https://github.com/richiemcilroy/Tov/pull/66) · [#78](https://github.com/richiemcilroy/Tov/pull/78) · [#82](https://github.com/richiemcilroy/Tov/pull/82) · [#83](https://github.com/richiemcilroy/Tov/pull/83) |
 | **[bendlang/bend](https://github.com/bendlang/bend)**<br>Massively parallel language | The JS IO channel now drains from a ring buffer instead of buffering without bound. | [#1851](https://github.com/bendlang/bend/pull/1851) |
 
-## ⚙️ Systems work
+## Systems work
 
 **ForgeGuard**: a high-availability controller for CI/CD failover between GitHub Actions and Gitea Actions. It answers one question and enforces the answer: *which CI provider may deploy to production right now?* Feature complete, with 248 tests that need no cluster. It has not run against a real outage yet, and its README says so.
 
@@ -52,11 +52,11 @@ flowchart TB
 
 **Infrastructure**: S3-compatible PostgreSQL backups with dynamic scheduling, recovery workflows and Slack alerts. CI/CD, monitoring and Linux hardening on self-managed servers.
 
-## 🛠 Stack
+## Stack
 
 `Rust` `Axum` `Actix` `tonic / gRPC` `PostgreSQL` `SQLx` `Kubernetes` `Docker` `Nginx` `TypeScript` `Bun` `Linux`
 
-## 📬 Say hello
+## Say hello
 
 Open to fully remote backend, platform and infrastructure roles, worldwide. Based in Dar es Salaam (UTC+3), so working hours overlap Europe fully and the US in the morning.
 
