@@ -7,7 +7,6 @@ I build and run production backends end to end: schema, API, deployment, monitor
 <p>
   <a href="#-live-in-production">Production</a> ·
   <a href="#-merged-upstream">Open source</a> ·
-  <a href="#-in-review-right-now">In review</a> ·
   <a href="#%EF%B8%8F-systems-work">Systems work</a> ·
   <a href="#-say-hello">Contact</a>
 </p>
@@ -31,26 +30,24 @@ Seven pull requests merged into projects I did not start.
 | **[richiemcilroy/Tov](https://github.com/richiemcilroy/Tov)**<br>TypeScript-shaped language, native binaries | Four fixes to the npm and Bun compatibility layer, including error propagation across the JS to native boundary. | [#66](https://github.com/richiemcilroy/Tov/pull/66) · [#78](https://github.com/richiemcilroy/Tov/pull/78) · [#82](https://github.com/richiemcilroy/Tov/pull/82) · [#83](https://github.com/richiemcilroy/Tov/pull/83) |
 | **[bendlang/bend](https://github.com/bendlang/bend)**<br>Massively parallel language | The JS IO channel now drains from a ring buffer instead of buffering without bound. | [#1851](https://github.com/bendlang/bend/pull/1851) |
 
-## 👀 In review right now
-
-- **supabase/etl [#1351](https://github.com/supabase/etl/pull/1351)**: reject keyless partitioned roots whose leaves carry their own primary key, instead of crashing the pipeline.
-- **richiemcilroy/Tov [#89](https://github.com/richiemcilroy/Tov/pull/89)**: the TLS session cache key was cut off for long hostnames, so an unverified session could be resumed by a verifying fetch. The key is now a SHA-256 digest of the full origin and trust settings.
-
 ## ⚙️ Systems work
 
 **ForgeGuard**: a high-availability controller for CI/CD failover between GitHub Actions and Gitea Actions. It answers one question and enforces the answer: *which CI provider may deploy to production right now?* Feature complete, with 248 tests that need no cluster. It has not run against a real outage yet, and its README says so.
 
 ```mermaid
-flowchart LR
-    P[git push] --> GH[GitHub]
-    P --> GT[Gitea]
-    C{{Controller<br/>outside both CIs}} -. probes .-> GH
-    C -. probes .-> GT
-    C ==>|holds| L[(Kubernetes Lease)]
-    GH --> G[Deployment gate]
-    GT --> G
-    L -->|fences| G
-    G -->|only the lease holder| D[Production]
+flowchart TB
+    subgraph CI["Two CI systems"]
+        direction LR
+        GH[GitHub Actions]
+        GT[Gitea Actions]
+    end
+    subgraph DECIDE["Decided outside both"]
+        direction LR
+        C{{Controller}} --- L[(Kubernetes Lease)]
+    end
+    DECIDE -. probes and fences .-> CI
+    CI --> G[Deployment gate]
+    G -->|only the lease holder may deploy| D[Production]
 ```
 
 **Infrastructure**: S3-compatible PostgreSQL backups with dynamic scheduling, recovery workflows and Slack alerts. CI/CD, monitoring and Linux hardening on self-managed servers.
