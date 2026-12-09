@@ -63,4 +63,4 @@ flowchart LR
 
 Open to fully remote backend, platform and infrastructure roles, worldwide. Based in Dar es Salaam (UTC+3), so working hours overlap Europe fully and the US in the morning.
 
-[albinuslucas@gmail.com](mailto:albinuslucas@gmail.com)
+Reach me here on GitHub: open an issue or discussion on any repo of mine, or follow [@Revaycolizer](https://github.com/Revaycolizer).
