@@ -6,7 +6,7 @@ I build and run backends end to end: schema, API, deployment, monitoring, backup
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="7 merged pull requests, 3 upstream projects, 4 live products" src="assets/stats-light.svg" width="100%">
+  <img alt="8 merged pull requests, 4 upstream projects, 4 live products" src="assets/stats-light.svg" width="100%">
 </picture>
 
 <p>
@@ -96,6 +96,10 @@ I pinned this failure in a regression test so it cannot return unnoticed ([#1119
   <source media="(prefers-color-scheme: dark)" srcset="assets/etl-failure-dark.svg">
   <img alt="Flow: an update on a leaf table with full replica identity reaches ETL through the root publication, which has no key, so ETL raises a ConversionError and the pipeline halts." src="assets/etl-failure-light.svg" width="100%">
 </picture>
+
+### A call killed mid-run: taskdeskdev/taskdesk
+
+An agent platform that shares one connector process between tool calls and closes it after 15 idle minutes. The idle timer was armed when a call started and never renewed, so any call longer than 15 minutes was cut off with `Connection closed`, although the call timeout is 30. I counted calls in flight and re-armed the timer for the remaining time ([#1833](https://github.com/taskdeskdev/taskdesk/pull/1833)). The test fails on the old code and passes on the new, and it uses a mocked clock instead of sleeping.
 
 ### Who may deploy right now: ForgeGuard
 
