@@ -48,6 +48,14 @@ A local AI operator: visual workflow orchestration, multi-agent design, embedded
 
 ## Selected work
 
+### Design file in, web and Android app out: [screen2app](https://github.com/Revaycolizer/screen2app)
+
+A generator that turns a Canvas design (JSON) into an app for [One](https://onestack.dev). Same design and flags give the same bytes, and the generator makes no network call. Generated apps include form validation (built-in, Zod, Valibot or ArkType), retries, a circuit breaker and paginated lists. Android runs on sample data or a server URL you pass at build time.
+
+<img alt="The same Pantry screen as a web build on the left and running on an Android emulator on the right" src="assets/screen2app-pantry.png" width="100%">
+
+Three example apps build for web and were built and run on an Android emulator, with a test suite of 631 tests under both Bun and Node. Not done yet: shadows on Android, and iOS and macOS builds (they need a Mac).
+
 ### CRAV: an Expo app on an Elysia backend
 
 <picture>
